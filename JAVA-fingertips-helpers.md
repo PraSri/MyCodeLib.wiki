@@ -3,8 +3,11 @@ You can find the maximum value in an integer array in Java using a one-liner wit
 ***
 
 `int max = Arrays.stream(array).max().orElseThrow();`
+***
+
 
 You can reverse a string in Java in a single line using the StringBuilder class:
 ***
 
 **`String reversed = new StringBuilder(s).reverse().toString();`**
+***
