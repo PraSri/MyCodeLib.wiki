@@ -11,3 +11,8 @@
 
 ## **`String reversed = new StringBuilder(s).reverse().toString();`**
 ***
+
+# List to array
+`List<Double> medians = new ArrayList<>(); `
+`double[] arr = medians.stream().mapToDouble(Double::doubleValue).toArray();`
+
