@@ -45,4 +45,41 @@ public class BinarySearchExample {
 
 `4 is not in the list, and it should be inserted at index 2 to maintain order. So return is -(2) - 1 = -3.`
 
+Implementation
 
+~~~
+import java.util.*;
+
+public class BinarySearchImplementation {
+
+    public static <T extends Comparable<? super T>> int binarySearch(List<T> list, T key) {
+        int low = 0;
+        int high = list.size() - 1;
+
+        while (low <= high) {
+            int mid = (low + high) >>> 1;  // same as (low + high) / 2 but avoids overflow
+            T midVal = list.get(mid);
+            int cmp = midVal.compareTo(key);
+
+            if (cmp < 0) {
+                low = mid + 1; // key is after mid
+            } else if (cmp > 0) {
+                high = mid - 1; // key is before mid
+            } else {
+                return mid; // key found
+            }
+        }
+
+        return -(low + 1); // key not found: insertion point
+    }
+
+    public static void main(String[] args) {
+        List<Integer> sortedList = Arrays.asList(1, 3, 5, 7, 9);
+
+        System.out.println("Index of 5: " + binarySearch(sortedList, 5));   // Output: 2
+        System.out.println("Index of 4: " + binarySearch(sortedList, 4));   // Output: -3
+        System.out.println("Index of 10: " + binarySearch(sortedList, 10)); // Output: -6
+    }
+}
+
+~~~
